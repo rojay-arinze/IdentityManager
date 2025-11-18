@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    @if(User.Identity.IsAuthenticated)
+    {
+        var twofactor = ViewData["TwoFactorEnabled"];
+        if(twofactor != null && twofactor.ToString().ToLower() == "true")
+        {
+            <a asp-action="RemoveAuthenticator" asp-controller="Account" class="btn btn-warning"> Reset & Remove Two Factor Authentication</a>
+        }
+        else
+        {
+        <a class="mb-3" asp-controller="Account" asp-action="EnableAuthentication">Setup Two Factor Authentication</a>
+            
+        }
+    }
+    @if(User.IsInRole(SD.Admin))
+    {
+        <h2 class="text-success">Your Role is - Admin</h2>
+    }
+    else if (User.IsInRole(SD.User))
+    {
+        <h2 class="text-success">Your Role is - User</h2>
+
+    }
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
